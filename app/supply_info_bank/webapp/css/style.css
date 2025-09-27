@@ -1,0 +1,229 @@
+.headerContainer {
+    padding: 1rem;
+    background-color: #f8f9fa;
+    border-bottom: 1px solid #ddd;
+}
+.titleclass {
+  background-color: #f4f8fb;
+  padding: 0.2rem 0.4rem;
+  border-radius: 4px;
+  font-weight: 600;
+  font-size: 1rem;
+  color: #0a6ed1;
+  transition: all 0.3s ease;
+}
+.lb {
+  font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif; /* SAP/Fiori standard fonts */
+  font-weight: 300;                  /* Bold for emphasis */
+  font-size: 1rem;                   /* Adjust as needed (e.g., 1.2rem for bigger) */
+  color: #3784d1;                    /* Neutral SAP text color */
+  text-transform: uppercase;         /* Makes it look like a label */
+  margin-right: 0.2rem;              /* Space if followed by value */
+}
+.titleclass:hover {
+  background-color: #ada7a7;   /* Invert background */
+  color: #FFD700;     
+  text-shadow: 0 1px 2px rgba(0,0,0,0.3);      /* White text on hover */
+  cursor: pointer;            /* Indicates interactivity */
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15); /* Subtle elevation */
+  transform: scale(1.05);     /* Slight zoom for emphasis */
+}
+
+
+.companyLogo {
+    margin-right: 0.5rem;
+}
+
+.companyTitle {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #003366;
+}
+
+.headerText {
+    font-size: 0.9rem;
+    color: #333;
+}
+
+.headerContainer {
+  /* sap.m.HBox already uses flex; we enhance it */
+  width: 100%;
+  box-sizing: border-box;
+
+  /* A modern card feel */
+  background: linear-gradient(
+    135deg,
+    var(--sapTile_Background, #ffffff) 0%,
+    var(--sapShellColor, #f7f7f7) 100%
+  );
+  border: 1px solid var(--sapGroup_ContentBorderColor, #e5e5e5);
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+  gap: 1rem;
+
+  /* Micro-interactions */
+  box-shadow: 0 1px 2px rgba(0,0,0,.04);
+  transition: box-shadow .25s ease, transform .25s ease, border-color .25s ease;
+}
+
+.headerContainer:hover {
+  box-shadow: 0 10px 28px rgba(0,0,0,.14);
+  transform: translateY(-2px);
+  border-color: var(--sapHighlightColor, #0a6ed1);
+}
+
+/* Focus ring for accessibility when tabbing into interactive children */
+.headerContainer:focus-within {
+  outline: 2px solid var(--sapContent_FocusColor, #0a6ed1);
+  outline-offset: 2px;
+  border-radius: 14px;
+}
+
+/* =========================
+   Left Section (Logo + ObjectHeader)
+   ========================= */
+#_IDGenHBox4 {
+  display: flex;            /* reinforce layout */
+  align-items: center;
+  gap: 0.875rem;
+  min-width: 0;             /* allow flex child shrink to avoid overflow */
+  flex: 1 1 60%;
+}
+
+/* Logo: soft 3D tilt + lighting */
+.logo3D {
+  border-radius: 12px;
+  background:
+    radial-gradient(120% 120% at 20% 20%, rgba(255,255,255,0.65) 0%, rgba(255,255,255,0) 60%),
+    linear-gradient(180deg, rgba(0,0,0,0.04), rgba(0,0,0,0.02));
+  box-shadow: 0 3px 12px rgba(0,0,0,.08), inset 0 0 0 1px rgba(255,255,255,.6);
+  transition: transform .25s ease, box-shadow .25s ease, filter .25s ease;
+}
+
+.headerContainer:hover .logo3D {
+  transform: rotate3d(1, 1, 0, 6deg) scale(1.02);
+  box-shadow: 0 10px 28px rgba(0,0,0,.16), inset 0 0 0 1px rgba(255,255,255,.65);
+  filter: saturate(1.05);
+}
+
+/* Optional: refine ObjectHeader look without changing the view markup */
+.headerContainer .sapMOH .sapMOHTitle,
+.headerContainer .sapMObjLTitle, /* compatibility with other header renderers */
+.headerContainer .sapMTitle {
+  color: var(--sapTextColor, #222);
+}
+
+.headerContainer .sapMOH,
+.headerContainer .sapMObjL {
+  /* constrain overflowing content nicely */
+  min-width: 0;
+}
+
+.headerContainer .sapMOH .sapMObjectAttributeDiv,
+.headerContainer .sapMObjAttrDiv {
+  margin: 0.125rem 0;
+  color: var(--sapContent_LabelColor, #5f6a72);
+}
+
+/* =========================
+   Right Section (Status)
+   ========================= */
+#_IDGenVBox {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;     /* respects your View's alignItems="End" */
+  gap: .25rem;
+  flex: 0 1 auto;
+}
+
+/* "Status" label */
+#lb {
+  color: var(--sapContent_LabelColor, #6a6d70) !important;
+}
+
+/* Make the Text control render like a pill chip */
+.headerText {
+  display: inline-flex;
+  align-items: center;
+  gap: .375rem;
+  padding: .28rem .65rem;
+  border-radius: 999px;
+  border: 1px solid var(--sapButton_BorderColor, #d1d7dc);
+  background: var(--sapButton_Lite_Background, #f9fafb);
+  color: var(--sapTextColor, #111);
+  font-weight: 600;
+  letter-spacing: .2px;
+  line-height: 1.2;
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease, background-color .2s ease;
+  cursor: default;
+  white-space: nowrap;
+}
+
+/* Hover / active feedback */
+.headerText:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0,0,0,.08);
+  border-color: var(--sapHighlightColor, #0a6ed1);
+}
+
+.headerText:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 6px rgba(0,0,0,.06);
+}
+
+/* Status variants (use together with .headerText) */
+.statusDraft {
+  background: rgba(255, 170, 0, .10);
+  color: var(--sapCriticalTextColor, #925a00);
+  border-color: rgba(255, 170, 0, .38);
+}
+
+.statusApproved {
+  background: rgba(0, 200, 83, .10);
+  color: var(--sapPositiveTextColor, #256f3a);
+  border-color: rgba(0, 200, 83, .38);
+}
+
+.statusRejected {
+  background: rgba(220, 53, 69, .10);
+  color: var(--sapNegativeTextColor, #a20000);
+  border-color: rgba(220, 53, 69, .38);
+}
+@media (max-width: 900px) {
+  .headerContainer {
+    flex-direction: column;   /* stack left/right vertically */
+    align-items: stretch;
+    gap: 0.75rem;
+  }
+  #_IDGenVBox {
+    align-items: flex-start;  /* move status to left on small screens */
+  }
+}
+
+@media (max-width: 600px) {
+  /* Slightly smaller logo for compact view */
+  .logo3D {
+    width: 56px !important;
+    height: 50px !important;
+  }
+  /* Tighten paddings */
+  .headerContainer {
+    padding: 0.75rem 1rem;
+    border-radius: 10px;
+  }
+}
+
+/* =========================
+   High-Contrast / Reduced Motion
+   ========================= */
+@media (prefers-reduced-motion: reduce) {
+  .headerContainer,
+  .logo3D,
+  .headerText { transition: none; }
+}
+
+@media (prefers-contrast: more) {
+  .headerContainer { border-color: var(--sapContent_FocusColor, #0a6ed1); }
+  .headerText { border-color: var(--sapContent_FocusColor, #0a6ed1); }
+}
+

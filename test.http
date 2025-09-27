@@ -1,0 +1,53 @@
+###
+#
+# browse books
+#
+GET http://localhost:4004/odata/v4/catalog/GeneralInformation
+ 
+###
+GET http://localhost:4004/odata/v4/catalog/Banks
+ 
+###
+#insert
+POST http://localhost:4004/odata/v4/catalog/GeneralInformation
+Content-Type: application/json
+ 
+{       
+    "SupplierID" : "SUP320",
+    "SupplierName": "LTIMindtree",
+    "Country"     : "India",
+    "Email"       : "supportinvoice@ltimindtree.com",
+    "SupplierDetails" : "9776546788",
+    "AribaEmail"      : "supportinvoice@ltimindtree.com",
+    "PaymentAdviceEmail": "supportinvoice@ltimindtree.com",
+    "TelephoneNumber": "0987654578998",
+    "ExtensionNumber": "3045",
+    "FaxNumber": "9387635353",
+    "AddressStreet": "Saki Vihar Road",
+    "AddressHouseNumber": "1334",
+    "AddressPostalCode": "700012",
+    "Region"  : "Maharastra",
+    "City"    : "Mumbai",
+    "Language": "English"
+}
+ 
+ 
+###
+#update
+ 
+PATCH http://localhost:4004/odata/v4/catalog/WithholdingTax
+Content-Type: application/json
+ 
+{
+
+    "WTaxCode" : "1123" ,
+    "WHtaxCountry" : "India",
+    "WHtaxType" : "s2",
+    "WJtaxCode" : "8276",
+    "Liable" : " ",
+    "RecipientType" : "c1",
+    "Currencyy" : "INR"
+}
+
+###Delete
+DELETE http://localhost:4004/odata/v4/catalog/Banks(891)

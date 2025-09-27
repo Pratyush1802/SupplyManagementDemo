@@ -1,0 +1,32 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+  <Dialog id="dl" title="Create Withholding Tax Entry" draggable="true" resizable="true">
+    <VBox id="vb">
+      <Label id="l1" text="W.Tax Code"/>
+      <Input id="_IDGenInput1" value="{newTaxModel>/WTaxCode}"/>
+
+      <Label id="l2" text="WH Tax Country"/>
+      <Input id="_IDGenInput2" value="{newTaxModel>/WHtaxCountry}"/>
+
+      <Label id="l3" text="WH Tax Type"/>
+      <Input id="_IDGenInput3" value="{newTaxModel>/WHtaxType}"/>
+
+      <Label id="l4" text="WJ Tax Code"/>
+      <Input id="_IDGenInput4" value="{newTaxModel>/WJtaxCode}"/>
+
+      <Label id="l6" text="Liable/Subject to w/tax"/>
+      <Input id="_IDGenInput5" value="{newTaxModel>/Liable}"/>
+
+      <Label id="l7" text="Recipient Type"/>
+      <Input id="_IDGenInput6" value="{newTaxModel>/RecipientType}"/>
+
+      <Label id="l8" text="Currency"/>
+      <Input id="_IDGenInput7" value="{newTaxModel>/Currencyy}"/>
+    </VBox>
+    <beginButton>
+      <Button id="butt1" text="Save" press="onSaveNewTax"/>
+    </beginButton>
+    <endButton>
+      <Button id="butt2" text="Cancel" press="onCancelTaxDialog"/>
+    </endButton>
+  </Dialog>
+</core:FragmentDefinition>

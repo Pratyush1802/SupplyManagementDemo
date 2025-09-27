@@ -1,0 +1,2 @@
+SupplierID,SupplierName,Country,Email,SupplierDetails,AribaEmail,PaymentAdviceEmail,TelephoneNumber,ExtensionNumber,FaxNumber,AddressStreet,AddressHouseNumber,AddressPostalCode,Region,City,Language
+SUP123,LTIMindtree,India,supportinvoice@ltimindtree.com,684489432,supportinvoice@ltimindtree.com,supportingoice@ltimindtree.com,68987987989,2045,768896435,saki vihar road,1234,4110005,Maharastra,Mumbai,English
