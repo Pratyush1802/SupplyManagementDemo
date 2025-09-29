@@ -5,13 +5,20 @@ sap.ui.define([
     "sap/m/MessageToast",
     "sap/ui/model/Filter",
 	"sap/ui/model/FilterOperator",
-    "sap/ui/model/FilterType"
+    "sap/ui/model/FilterType",
+    "sap/ui/model/Sorter"
  
-], (Controller,Fragment,MessageBox,MessageToast,Filter,FilterOperator,FilterType) => {
+], (Controller,Fragment,MessageBox,MessageToast,Filter,FilterOperator,FilterType,Sorter) => {
     "use strict";
 
     return Controller.extend("supplyinfobank.controller.Bank_View1", {
         onInit() {
+            
+            var oViewModel = new sap.ui.model.json.JSONModel({
+                    Banks: 0 // Initial sort state
+                });
+                this.getView().setModel(oViewModel, "appView");
+
             	
         },
          onCreate(){
@@ -46,6 +53,38 @@ sap.ui.define([
                      MessageBox.error("Error adding details" +err);
             });
         },
+        // onRefresh : function () {
+		// 	var oBinding = this.byId("bankTable").getBinding("items");
+
+		// 	if (oBinding.hasPendingChanges()) {
+		// 		MessageBox.error(this.getText("refreshNotPossibleMessage"));
+		// 		return;
+		// 	}
+		// 	oBinding.refresh();
+		// 	MessageToast.show(this.getText("refreshSuccessMessage"));
+		// },
+       onSort: function () {
+    var oView = this.getView(),
+        aStates = [undefined, "asc", "desc"],
+        aStateTextIds = ["sortNone", "sortAscending", "sortDescending"],
+        oAppViewModel = oView.getModel("appView");
+
+    if (!oAppViewModel) {
+        console.error("Model 'appView' not found on the view.");
+        return;
+    }
+
+    var iOrder = oAppViewModel.getProperty("/Banks") || 0;
+    iOrder = (iOrder + 1) % aStates.length;
+    var sOrder = aStates[iOrder];
+
+    oAppViewModel.setProperty("/Banks", iOrder);
+    oView.byId("bankTable").getBinding("items")
+        .sort(sOrder && new sap.ui.model.Sorter("AccHolder", sOrder === "desc"));
+
+    var sMessage = this._getText("sortMessage", [this._getText(aStateTextIds[iOrder])]);
+    sap.m.MessageToast.show(sMessage);
+},
 
        onActionPress(oEvent) {
     var oButton = oEvent.getSource();
@@ -143,28 +182,17 @@ onSearch : function () {
 
 			oView.byId("taxTable").getBinding("items").filter(oFilter, FilterType.Application);
 		},
+    onSearch1 : function () {
+			var oView = this.getView(),
+				sValue = oView.byId("searchField3").getValue(),
+				oFilter = new Filter("Currency", FilterOperator.Contains, sValue);
 
-onEditTax: function () {
-  const oTable = this.getView().byId("taxTable");
-  const aSelectedItems = oTable.getSelectedItems();
-
-  if (aSelectedItems.length !== 1) {
-    sap.m.MessageBox.warning("Please select one entry to edit.");
-    return;
-  }
-
-  const oContext = aSelectedItems[0].getBindingContext();
-  const oData = oContext.getObject();
-
-  // Load selected data into the create model
-  const oEditModel = new sap.ui.model.json.JSONModel(oData);
-  this._oTaxDialog.setModel(oEditModel, "newTaxModel");
-
-  // Store context for update
-  this._oTaxDialog.setBindingContext(oContext);
-
-  this._oTaxDialog.open();
-},
+			oView.byId("bankTable").getBinding("items").filter(oFilter, FilterType.Application);
+		},
+        onEmailPress: function (oEvent) {
+  var sEmail = oEvent.getSource().getText();
+  sap.m.URLHelper.triggerEmail(sEmail, "Support Request", "");
+        },
 
 onDelete: function () {
     var oSelected = this.byId("taxTable").getSelectedItem();
@@ -201,7 +229,58 @@ onDelete: function () {
         }
     });
 },
-// Example: set "Approved" at runtime
+onEditTax: function () {
+  const oTable = this.getView().byId("taxTable");
+  const aSelectedItems = oTable.getSelectedItems();
+
+  if (aSelectedItems.length !== 1) {
+    sap.m.MessageBox.warning("Please select exactly one tax entry to edit.");
+    return;
+  }
+
+  const oSelectedItem = aSelectedItems[0];
+  const oContext = oSelectedItem.getBindingContext();
+  const oSelectedData = oContext.getObject();
+
+  // Create dialog if not already created
+  if (!this._oEditTaxDialog) {
+    this._oEditTaxDialog = sap.ui.xmlfragment("supplyinfobank.view.EditTagDialog", this);
+    this.getView().addDependent(this._oEditTaxDialog);
+  }
+
+  // Set model with selected data
+  const oEditTaxModel = new sap.ui.model.json.JSONModel(Object.assign({}, oSelectedData));
+  this._oEditTaxDialog.setModel(oEditTaxModel, "editTaxModel");
+  this._oEditTaxDialog.setBindingContext(oContext); // Keep original context for update
+  this._oEditTaxDialog.open();
+},
+onSaveTax: function () {
+  const oDialog = this._oEditTaxDialog;
+  const oModel = this.getView().getModel();
+  const oContext = oDialog.getBindingContext();
+  const oUpdatedData = oDialog.getModel("editTaxModel").getData();
+
+  // Optional: Format fields
+  oUpdatedData.Liable = !!oUpdatedData.Liable;
+
+  // Update the context
+  oContext.setProperty("WTaxCode", oUpdatedData.WTaxCode);
+  oContext.setProperty("WHtaxCountry", oUpdatedData.WHtaxCountry);
+  oContext.setProperty("WHtaxType", oUpdatedData.WHtaxType);
+  oContext.setProperty("WJtaxCode", oUpdatedData.WJtaxCode);
+  oContext.setProperty("Liable", oUpdatedData.Liable);
+  oContext.setProperty("RecipientType", oUpdatedData.RecipientType);
+  oContext.setProperty("Currencyy", oUpdatedData.Currencyy);
+
+  // Submit batch
+  oModel.submitBatch("default");
+
+  sap.m.MessageToast.show("Tax entry updated.");
+  oDialog.close();
+},
+onCancelEditTaxDialog: function () {
+  this._oEditTaxDialog.close();
+}
 
     });
 });

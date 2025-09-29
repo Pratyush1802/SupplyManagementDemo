@@ -27,9 +27,9 @@
         id="_IDGenObjectHeader1">
         
         <attributes>
-            <ObjectAttribute id="_IDGenObjectAttribute1" title="Name" text="LTIMindtree" textDirection="Inherit"/>
-            <ObjectAttribute id="_IDGenObjectAttribute3" title="Country" text="India" />
-            <ObjectAttribute id="_IDGenObjectAttribute2" title="Email" text="supportinvoice@ltimindtree.com" />
+            <ObjectAttribute id="_IDGenObjectAttribute1" class="Attr-name" title="Name" text="LTIMindtree" textDirection="Inherit"/>
+            <ObjectAttribute id="_IDGenObjectAttribute3" class="Attr-country" title="Country" text="India" />
+            <ObjectAttribute id="_IDGenObjectAttribute2" class="Attr-email" title="Email" text="supportinvoice@ltimindtree.com" active="true" press="onEmail" />
         </attributes>
         </ObjectHeader>
             </HBox>
@@ -80,15 +80,27 @@
 
                 <Label id="_IDGenLabel6" text="Name"/><Text id="_IDGenText7" text="{SupplierName}"/>
                 <!-- <Label id="_IDGenLabel7" text="Name 2"/><Text id="_IDGenText8" text="{Name2}"/> -->
-                <Label id="_IDGenLabel8" text="Supplier email"/><Text id="_IDGenText109" text="{Email}"/>
-                <Label id="_IDGenLabel9" text="Ariba Email"/><Text id="_IDGenText103" text="{AribaEmail}"/>
+                <Label id="_IDGenLabel8" text="Supplier email"/>
+                <Link
+                id="linkSupplierEmail"
+                text="{Email}"
+                href="{= ${Email} ? 'mailto:' + ${Email} : '' }"/>
+                <Label id="_IDGenLabel9" text="Ariba Email"/>
+                     <Link
+                id="linkSupplierEmail2"
+                text="{Email}"
+                href="{= ${AribaEmail} ? 'mailto:' + ${AribaEmail} : '' }"/>
+
                 <Label id="_IDGenLabel10" text="Telephone"/><Text id="_IDGenText111" text="{TelephoneNumber}"/>
-                <Label id="_IDGenLabel11" text="Payment Advice Email"/><Text id="_IDGenText011" text="{PaymentAdviceEmail}"/>
+                <Label id="_IDGenLabel11" text="Payment Advice Email"/>
+                 <Link
+                id="linkSupplierEmail3"
+                text="{PaymentAdviceEmail}"
+                href="{= ${PaymentAdviceEmail} ? 'mailto:' + ${PaymentAdviceEmail} : '' }"/>
+
                  <Label id="_IDGenLabel06" text="Extension"/><Text id="_IDGenText07" text="{ExtensionNumber}"/>
                 <Label id="_IDGenLabel07" text="Mobile"/><Text id="_IDGenText08" text="{SupplierDetails}"/>
-                <Label id="_IDGenLabel08" text="Fax Number"/><Text id="_IDGenText119" text="{FaxNumber}"/>
-                <Label id="_IDGenLabel09" text="Language"/><Text id="_IDGenText183" text="{Language}"/>
-                
+                <Label id="_IDGenLabel08" text="Fax Number"/><Text id="_IDGenText119" text="{FaxNumber}"/>                
             </f:SimpleForm>
         </smartForm:GroupElement>
     </smartForm:Group>
@@ -127,11 +139,11 @@
                         mode="MultiSelect"
                         sticky="ColumnHeaders,HeaderToolbar"
                         class="sapUiResponsiveContentPadding"
-                        
                     >
                     <headerToolbar >
                     <OverflowToolbar id="ovr" >
                     <Title id="titl2" text="Bank Information"></Title>
+                     <ToolbarSpacer id="_IDGenToolbarSpacer10" />
                     <layoutData>
                                         <OverflowToolbarLayoutData
                                             id="_IDGenOverflowToolbarLayoutData2"
@@ -141,7 +153,7 @@
                                      <SearchField
                                     id="searchField3"
                                     width="20%"
-                                    liveChange="onSearch"
+                                    liveChange="onSearch1"
                                 >
                                     <layoutData>
                                         <OverflowToolbarLayoutData
@@ -150,6 +162,11 @@
                                         />
                                     </layoutData>
                                 </SearchField>
+                                            	<Button
+											id="sortUsersButton"
+											icon="sap-icon://sort"
+											enabled="{= !${appView>/hasUIChanges}}"
+											press=".onSort"/>
                     </OverflowToolbar>
                     </headerToolbar>
                         <columns>
@@ -235,6 +252,7 @@
                                         icon="sap-icon://expand-all"
                                         press="onActionPress($event,this)"
                                     />
+                                   
                                 </cells>
                             </ColumnListItem>
                         </items>
@@ -357,6 +375,12 @@
                                     icon="sap-icon://delete"
                                     press="onDelete"
                                 />
+                                 <Button
+											id="refreshUsersButton"
+											icon="sap-icon://refresh"
+											enabled="{= !${appView>/hasUIChanges}}"
+											tooltip="{i18n>refreshButtonText}"
+											press=".onRefresh"/>
                             </OverflowToolbar>
                         </headerToolbar>
 

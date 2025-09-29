@@ -1,0 +1,32 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+  <Dialog id="dl2" title="Edit Withholding Tax Entry" draggable="true" resizable="true">
+    <VBox id="vb99">
+      <Label id="l13" text="W.Tax Code"/>
+      <Input id="_IDGet1" value="{editTaxModel>/WTaxCode}"/>
+
+      <Label id="l23" text="WH Tax Country"/>
+      <Input id="_IDGenput2" value="{editTaxModel>/WHtaxCountry}"/>
+
+      <Label id="l" text="WH Tax Type"/>
+      <Input id="_IDGenInp3" value="{editTaxModel>/WHtaxType}"/>
+
+      <Label id="l24" text="WJ Tax Code"/>
+      <Input id="_IDGenIut4" value="{editTaxModel>/WJtaxCode}"/>
+
+      <Label id="l6g" text="Liable/Subject to w/tax"/>
+      <Input id="_IDGengInput5" value="{editTaxModel>/Liable}"/>
+
+      <Label id="lrf7" text="Recipient Type"/>
+      <Input id="_IDGenIgnput6" value="{editTaxModel>/RecipientType}"/>
+
+      <Label id="lrf8" text="Currency"/>
+      <Input id="_IDGengInput7" value="{editTaxModel>/Currencyy}"/>
+    </VBox>
+    <beginButton>
+      <Button id="butt12" text="Save" press="onSaveTax"/>
+    </beginButton>
+    <endButton>
+      <Button id="butt21" text="Cancel" press="onCancelTaxDialog"/>
+    </endButton>
+  </Dialog>
+</core:FragmentDefinition>
